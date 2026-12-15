@@ -25,3 +25,9 @@ index.html을 더블클릭해도 열립니다. 안 열리면 이 폴더에서 `p
 ## GitHub Pages
 저장소에 이 폴더 내용을 그대로 올림 → Settings > Pages > Branch: main / (root) → 저장.
 무료 계정은 공개 저장소여야 하고, 파일 하나가 100MB를 넘으면 안 됩니다.
+
+## 저작권 · Copyright
+© 2026 제주대학교 글로컬대학사업단 · Global Co-Lab. All rights reserved.
+이 저장소의 쪽 이미지(글·사진·디자인)는 저작권법의 보호를 받으며, 허락 없이 복제·배포·재사용할 수 없습니다.
+뷰어 코드(index.html)와 assets/page-flip.browser.js(StPageFlip, MIT)는 각 라이선스를 따릅니다.
+문의 · Contact: paris23@jejunu.ac.kr

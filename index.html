@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Project Co-Design Lab 2026 · 성과집</title>
+<meta name="description" content="JNU · VKU · KMUTNB Global Co-Lab 2026 성과집 웹 전자책">
+<meta property="og:title" content="Global Project Co-Design Lab 2026">
+<meta property="og:image" content="pages/t01.webp">
+<script src="book.js"></script>
+<script src="assets/page-flip.browser.js"></script>
+<style>
+  :root { --bg:#1d2326; --bar:#141a1c; --ink:#e9eef0; --muted:#9aa7ab; --accent:#3fb7a6; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; }
+  body { display:flex; flex-direction:column; overflow:hidden; }
+  header { display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--bar); }
+  header .t { flex:1; min-width:0; }
+  header .t b { display:block; font-size:15px; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  header .t span { font-size:11px; color:var(--muted); letter-spacing:.08em; }
+  .btn { background:none; border:1px solid #3a4549; color:var(--ink); border-radius:6px; padding:7px 11px;
+    font-size:13px; cursor:pointer; text-decoration:none; white-space:nowrap; }
+  .btn:hover { border-color:var(--accent); color:var(--accent); }
+  main { flex:1; display:flex; align-items:center; justify-content:center; padding:18px; min-height:0; position:relative; }
+  #stage { position:relative; }
+  .page { background:#fff; }
+  img { -webkit-user-drag:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+  .page img { width:100%; height:100%; display:block; object-fit:cover; user-select:none; -webkit-user-drag:none; }
+  .nav { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:72px; border:none; border-radius:8px;
+    background:rgba(255,255,255,.06); color:var(--ink); font-size:26px; cursor:pointer; z-index:5; }
+  .nav:hover { background:rgba(63,183,166,.25); }
+  #prev { left:8px; } #next { right:8px; }
+  footer { display:flex; align-items:center; justify-content:center; gap:14px; padding:8px 12px 12px; font-size:13px; color:var(--muted); }
+  footer input[type=range] { width:min(420px,50vw); accent-color:var(--accent); }
+  #thumbs { position:fixed; inset:56px 0 0 0; background:rgba(15,20,22,.97); overflow:auto; display:none; z-index:20;
+    padding:20px; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:14px; align-content:start; }
+  #thumbs.open { display:grid; }
+  #thumbs a { color:var(--muted); font-size:11px; text-align:center; text-decoration:none; cursor:pointer; }
+  #thumbs img { width:100%; aspect-ratio:210/297; object-fit:cover; display:block; margin-bottom:4px; border:2px solid transparent; }
+  #thumbs a.cur img { border-color:var(--accent); }
+  @media (max-width:700px){ .hide-m,header .t span{display:none;} main{padding:8px;} .nav{width:30px;height:52px;font-size:20px;background:rgba(0,0,0,.25);} #prev{left:2px;} #next{right:2px;} }
+  .notice { text-align:center; font-size:11px; color:var(--muted); padding:0 12px 12px; line-height:1.6; }
+  .notice a { color:var(--accent); cursor:pointer; text-decoration:underline; }
+  #credits { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; z-index:30; }
+  #credits.open { display:flex; }
+  #credits .box { background:#fff; color:#1d2326; width:min(520px,92vw); border-radius:10px; padding:26px 28px; font-size:13px; line-height:1.7; }
+  #credits h3 { margin:0 0 4px; font-size:17px; } #credits .en { color:#6b7a7e; font-size:12px; }
+  #credits table { width:100%; border-collapse:collapse; margin:14px 0; font-size:12.5px; }
+  #credits td { border-top:1px solid #e3e8ea; padding:7px 4px; vertical-align:top; } #credits td:first-child { white-space:nowrap; color:#3a8f84; width:88px; }
+  #credits .close { float:right; border:1px solid #cfd8db; background:#fff; border-radius:6px; padding:5px 12px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <div class="t"><b id="title"></b><span id="sub"></span></div>
+  <button class="btn" id="tbtn">전체 쪽</button>
+  <button class="btn hide-m" id="fs">전체 화면</button>
+</header>
+<main>
+  <button class="nav" id="prev" aria-label="이전 쪽">‹</button>
+  <div id="stage"><div id="book"></div></div>
+  <button class="nav" id="next" aria-label="다음 쪽">›</button>
+</main>
+<footer>
+  <input type="range" id="slider" min="1" value="1" aria-label="쪽 이동">
+  <span id="info"></span>
+</footer>
+<div class="notice">© 2026 제주대학교 글로컬대학사업단 · Global Co-Lab. All rights reserved.<br>
+이 책의 글과 사진은 저작권법의 보호를 받으며, 허락 없이 복제·배포·재사용할 수 없습니다. · <a onclick="document.getElementById('credits').classList.add('open')">사진 저작권 보기</a></div>
+<div id="thumbs"></div>
+<div id="credits"><div class="box">
+<h3>저작권 안내</h3><div class="en">Copyright &amp; Photo Credits</div>
+<p>이 전자책의 모든 글·사진·디자인의 저작권은 제주대학교 글로컬대학사업단과 각 저작권자에게 있습니다. 개인 열람 외의 복제, 배포, 2차 이용을 금합니다.<br><span class="en">All content is protected by copyright. Reproduction, redistribution or reuse without permission is prohibited.</span></p>
+<table>
+<tr><td>표지 · 2–3쪽<br>10쪽 · 43쪽</td><td>© Dongho Yang</td></tr>
+<tr><td>8쪽</td><td>Hans Jonas · Photo © UCLouvain (Université catholique de Louvain)</td></tr>
+<tr><td>17쪽</td><td>Dragon Bridge, Da Nang · Photo by Quang Nguyen Vinh (Pexels)</td></tr>
+<tr><td>4쪽 · 13쪽 · 18쪽</td><td>Photos from Pexels (wolfart 외) · Pexels License</td></tr>
+<tr><td>그 밖의 사진</td><td>Global Co-Lab 참여 학생 및 운영팀</td></tr>
+</table>
+<p class="en">문의 · Contact: <a href="mailto:paris23@jejunu.ac.kr" style="color:#3a8f84">paris23@jejunu.ac.kr</a></p>
+<button class="close" onclick="document.getElementById('credits').classList.remove('open')">닫기</button><div style="clear:both"></div>
+</div></div>
+<script>
+const B = window.BOOK, N = B.pageCount, pad = n => String(n).padStart(2,"0");
+document.getElementById("title").textContent = B.title;
+document.getElementById("sub").textContent = B.subtitle;
+const bookEl = document.getElementById("book");
+for (let i = 1; i <= N; i++) {
+  const d = document.createElement("div");
+  d.className = "page";
+  if (i === 1 || i === N) d.dataset.density = "hard";
+  d.innerHTML = `<img src="pages/p${pad(i)}.webp" alt="${i}쪽" draggable="false" loading="${i < 6 ? "eager" : "lazy"}">`;
+  bookEl.appendChild(d);
+}
+// 화면 높이에 맞춰 책 크기 조정
+function fit(){
+  const m = document.querySelector("main"), h = m.clientHeight - 36, w = m.clientWidth - (innerWidth < 700 ? 16 : 110);
+  // 좁은 화면(휴대폰)은 한 쪽씩: 라이브러리는 책 폭이 480px 미만일 때 한 쪽 모드가 됩니다
+  const portrait = innerWidth < 700 || w < 480;
+  const pageW = Math.min(portrait ? Math.min(w, 479) : w/2, h * 210/297);
+  const st = document.getElementById("stage");
+  st.style.width = (portrait ? pageW : pageW*2) + "px";
+  st.style.height = pageW * 297/210 + "px";
+  if (window.flip) flip.update();
+}
+fit();
+const start = Math.min(Math.max(parseInt((location.hash.match(/p=(\d+)/)||[])[1]||"1",10),1),N);
+const flip = window.flip = new St.PageFlip(bookEl, {
+  width: 595, height: 842, size: "stretch",
+  minWidth: 240, maxWidth: 1100, minHeight: 340, maxHeight: 1556,
+  showCover: true, startPage: start-1, usePortrait: true, mobileScrollSupport: false,
+  maxShadowOpacity: 0.35, flippingTime: 700
+});
+flip.loadFromHTML(bookEl.querySelectorAll(".page"));
+
+const slider = document.getElementById("slider"), info = document.getElementById("info");
+slider.max = N;
+function label(i){
+  const o = flip.getOrientation && flip.getOrientation() === "landscape";
+  if (o && i > 0 && i < N-1) { const a = i % 2 ? i : i-1; return `${a+1}–${Math.min(a+2,N)} / ${N}쪽`; }
+  return `${i+1} / ${N}쪽`;
+}
+function sync(i){
+  info.textContent = label(i); slider.value = i+1;
+  history.replaceState(null, "", "#p=" + (i+1));
+  document.querySelectorAll("#thumbs a").forEach((a,k)=>a.classList.toggle("cur", k===i));
+}
+flip.on("flip", e => sync(e.data));
+flip.on("changeOrientation", () => sync(flip.getCurrentPageIndex()));
+slider.oninput = () => flip.turnToPage(slider.value - 1);
+slider.onchange = () => sync(flip.getCurrentPageIndex());
+document.getElementById("prev").onclick = () => flip.flipPrev();
+document.getElementById("next").onclick = () => flip.flipNext();
+addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") flip.flipNext();
+  if (e.key === "ArrowLeft") flip.flipPrev();
+  if (e.key === "Escape") document.getElementById("thumbs").classList.remove("open");
+});
+document.getElementById("fs").onclick = () =>
+  document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+// 전체 쪽 보기
+const th = document.getElementById("thumbs");
+for (let i = 1; i <= N; i++) {
+  const a = document.createElement("a");
+  a.innerHTML = `<img src="pages/t${pad(i)}.webp" loading="lazy" alt="" draggable="false">${i}`;
+  a.onclick = () => { flip.turnToPage(i-1); sync(i-1); th.classList.remove("open"); };
+  th.appendChild(a);
+}
+document.getElementById("tbtn").onclick = () => th.classList.toggle("open");
+addEventListener("resize", fit);
+// 이미지 오른쪽 클릭·끌어 저장 막기
+document.addEventListener("contextmenu", e => { if (e.target.closest("#book, #thumbs, img")) e.preventDefault(); });
+document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
+sync(flip.getCurrentPageIndex());
+</script>
+</body>
+</html>

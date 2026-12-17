@@ -3,5 +3,5 @@ window.BOOK = {
   title: "Global Project Co-Design Lab 2026",
   subtitle: "JNU | VKU | KMUTNB · Global Co-Lab",
   pageCount: 44,
-  version: "v127"
+  version: "v134"
 };

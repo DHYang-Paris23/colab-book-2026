@@ -3,5 +3,5 @@ window.BOOK = {
   title: "Global Co-Lab Workshop",
   subtitle: "Net-Zero Hackathon 2026 · JNU | VKU | KMUTNB",
   pageCount: 44,
-  version: "v154"
+  version: "v155"
 };

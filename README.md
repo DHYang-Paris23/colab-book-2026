@@ -8,7 +8,7 @@
 |---|---|
 | index.html | 뷰어 화면 (고칠 일 거의 없음) |
 | book.js | 제목·쪽 수 |
-| pages/p01~p44.webp | 화면용 쪽 이미지 (도련 없는 210×297, 가로 1000px) |
+| pages/p01~p44.webp | 화면용 쪽 이미지 (도련 없는 210×297, 가로 1500px) |
 | pages/t01~t44.webp | 전체 쪽 보기용 섬네일 (가로 300px) |
 | assets/page-flip.browser.js | 책장 넘김 라이브러리 (StPageFlip 2.0.7, MIT) |
 | make_pages.py | 인쇄용 PDF → 위 쪽 이미지를 만드는 스크립트 |
